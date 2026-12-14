@@ -14,7 +14,7 @@
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Nguyễn Hoàng Nhân | Chưa cung cấp | Chưa cung cấp | P1 | Điều phối/guideline; phân tích `sequence_01`, chốt ngưỡng từ cả 4 sequence, duyệt cuối |
-|   2 | Chưa cung cấp (Git: Hungcui) | Chưa cung cấp | Chưa cung cấp | P2 | Phân tích `sequence_02`; chạy checker và tích hợp flags/health của 4 sequence; giữ tên tệp |
+|   2 | Nguyễn Quốc Hưng | 2A202604038 | hungcui710@gmail.com | P2 | Phân tích `sequence_02`; chạy checker và tích hợp flags/health của 4 sequence; giữ tên tệp |
 |   3 | Chưa cung cấp (Git: damtranminhquang125-oss) | Chưa cung cấp | Chưa cung cấp | P3 | Phân tích `sequence_03`; chủ trì `audit_log.csv`, quỹ 30 lượt; đối chiếu `checked/correct` |
 |   4 | Chưa cung cấp (Git: ntha291) | Chưa cung cấp | Chưa cung cấp | P4 | Phân tích `sequence_04`; chủ trì `qc6.csv`, `decision.md`; kiểm nguyên nhân và điều kiện Hold/Rework |
 
@@ -44,9 +44,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: track 1–6 (`speed` 0.36–0.58 m/s; ví dụ `track 4` và `track 5` thấy trên cả 3 camera, độ lệch 0.62–2.94 px, 372–379 điểm LiDAR)
+- Xe chạy track: track 7–10 (`speed` 6.77–13.36 m/s; ví dụ `track 7` và `track 8` thấy trên cả 3 camera, độ lệch 0.34–2.95 px, 376–380 điểm LiDAR)
+- Nhân chứng đang bất đồng (nếu có): Không có ở frame 0 — ba nhân chứng (điểm LiDAR, ảnh `cam01/cam03/cam05` và cuboid 3D) đồng ý; khung chiếu ôm khít thân xe trên ảnh camera, chỉ có một số điểm LiDAR nhiễu nằm sát ranh giới hoặc tràn nhẹ ra mép cuboid.
 
 ## Cá nhân
 
