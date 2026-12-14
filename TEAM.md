@@ -13,10 +13,10 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Nguyễn Hoàng Nhân | Chưa cung cấp | Chưa cung cấp | P1 | Trưởng nhóm; trưởng guideline: chốt nhánh, `thresholds.yaml`, lý do từ phân bố; duyệt cuối |
-|   2 | Chưa cung cấp (Git: Hungcui) | Chưa cung cấp | Chưa cung cấp | P2 | Người chạy lệnh: `labkit`, `fusion_checks_l2.py`, tạo flags và hold-out, giữ tên tệp |
-|   3 | Chưa cung cấp (Git: damtranminhquang125-oss) | Chưa cung cấp | Chưa cung cấp | P3 | Trưởng nhật ký: `audit_log.csv`, quỹ 30 lượt; đối chiếu `checked/correct` |
-|   4 | Chưa cung cấp (Git: ntha291) | Chưa cung cấp | Chưa cung cấp | P4 | Trưởng QC: `qc6.csv`, `decision.md`; kiểm nguyên nhân và điều kiện Hold/Rework |
+|   1 | Nguyễn Hoàng Nhân | Chưa cung cấp | Chưa cung cấp | P1 | Điều phối/guideline; phân tích `sequence_01`, chốt ngưỡng từ cả 4 sequence, duyệt cuối |
+|   2 | Chưa cung cấp (Git: Hungcui) | Chưa cung cấp | Chưa cung cấp | P2 | Phân tích `sequence_02`; chạy checker và tích hợp flags/health của 4 sequence; giữ tên tệp |
+|   3 | Chưa cung cấp (Git: damtranminhquang125-oss) | Chưa cung cấp | Chưa cung cấp | P3 | Phân tích `sequence_03`; chủ trì `audit_log.csv`, quỹ 30 lượt; đối chiếu `checked/correct` |
+|   4 | Chưa cung cấp (Git: ntha291) | Chưa cung cấp | Chưa cung cấp | P4 | Phân tích `sequence_04`; chủ trì `qc6.csv`, `decision.md`; kiểm nguyên nhân và điều kiện Hold/Rework |
 
 *(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
 
@@ -24,17 +24,19 @@
 
 | Giai đoạn | Người phụ trách chính | Tệp/bằng chứng bàn giao | Người kiểm tra chéo |
 | --- | --- | --- | --- |
-| T1 · Khởi tạo CVAT và ba nhân chứng | P1 + P2 | `TEAM.md`, checkpoint `team` | P3 ghi nhận bất đồng, P4 kiểm đủ thông tin |
-| T2 · Sức khỏe track và ngưỡng | P1 | `ket-qua/track_health_01..04.csv`, `ket-qua/thresholds.yaml` | P2 kiểm lệnh/chữ ký tệp; P4 kiểm mỗi ngưỡng có số liệu và lý do |
-| T3 · Cờ và xác nhận | P2 + P3 | `ket-qua/flags_01..04.csv`, `ket-qua/audit_log.csv`, `ket-qua/check_report.md` | P1 duyệt precision; P4 kiểm mã nguyên nhân |
-| T4 · Hold-out sequence 05 | P2 | `ket-qua/flags_holdout.csv`, checkpoint `holdout` | P1 xác nhận chạy sau tag `lock-d27`; P3 ghi lượt xem nếu có |
+| T1 · Khởi tạo CVAT và ba nhân chứng (sequence 01) | P1 + P2 | `TEAM.md`, checkpoint `team`; ghi track xe đỗ/xe chạy và bất đồng ở frame 0 | P3 ghi nhận bất đồng, P4 kiểm đủ thông tin |
+| T2 · Sức khỏe track và ngưỡng | P1 điều phối; P1–P4 mỗi người phụ trách một sequence (01–04) | `ket-qua/track_health_01..04.csv`, `ket-qua/thresholds.yaml`; mỗi người gửi nhận xét phân bố track của sequence mình | P2 kiểm lệnh/tệp; P4 rà lý do ngưỡng; P1 tổng hợp và khóa |
+| T3 · Cờ và xác nhận | P2 tích hợp; P1–P4 rà flags theo sequence được giao; P3 quản lý lượt xem | `ket-qua/flags_01..04.csv`, `ket-qua/audit_log.csv`, `ket-qua/check_report.md` | P1 duyệt precision; P4 kiểm mã nguyên nhân; người rà chéo khác chủ sequence |
+| T4 · Hold-out sequence 05 (chờ dữ liệu) | P2 chuẩn bị lệnh; P1 khóa ngưỡng/tag `lock-d27` | `ket-qua/flags_holdout.csv` và checkpoint `holdout` chỉ khi sequence 05 được cung cấp | P1 xác nhận chạy sau tag; P3 ghi lượt xem nếu có; không lấy 01–04 giả làm hold-out |
 | T5 · QC và quyết định | P4 | `ket-qua/qc6.csv`, `ket-qua/decision.md` | P1 duyệt đơn vị quyết định; P2 đối chiếu với flags |
 | T6 · Báo cáo và nộp | P1 điều phối | `report/team/group_report.md`, báo cáo cá nhân, `ket-qua/present.pdf`, checkpoint `submit` | Cả nhóm review trước commit/push |
 
 ### Quy ước làm việc
 
-- P3 là người duy nhất ghi `ket-qua/audit_log.csv` để không vượt quỹ 30 lượt, tối đa 3 lượt/track và 10 lượt/sequence.
-- P1 khóa ngưỡng và tạo tag `lock-d27` trước khi chạy sequence 05; không sửa ngưỡng sau tag.
+- **Phạm vi dữ liệu hiện có:** workspace có `sequence_01`–`sequence_04`; mỗi sequence có `labels.json`, `detections_2d.json`, `calib_log.json`, 20 frame LiDAR và 20 frame cho mỗi camera `cam01`, `cam03`, `cam05`. Chưa thấy `sequence_05`, nên chưa thể làm hold-out hoặc hoàn tất checkpoint `holdout`.
+- **Chia dữ liệu:** P1 → `sequence_01`, P2 → `sequence_02`, P3 → `sequence_03`, P4 → `sequence_04`. Mỗi người kiểm tra health/flags của sequence mình và báo nhận xét cho P1/P2; không tự sửa ngưỡng chung hoặc đầu ra của sequence khác.
+- P3 là người duy nhất ghi `ket-qua/audit_log.csv` để không vượt quỹ 30 lượt; giữ giới hạn tối đa 3 lượt/track và 10 lượt/sequence. Mỗi người gửi P3 thông tin lượt xem, không ghi trực tiếp vào sổ.
+- P1 khóa ngưỡng và tạo tag `lock-d27` trước khi chạy sequence hold-out nếu/ khi được cung cấp; không sửa ngưỡng sau tag. Sequence 01–04 là tập phân tích hiện có, không dùng thay cho hold-out.
 - Mỗi thành viên cần bổ sung **họ tên thật, MSSV, email** vào bảng trên và tạo báo cáo riêng theo mẫu trong `report/team/`.
 - Không commit `data/`, ảnh, PCD/BIN, zip CVAT, mật khẩu hoặc API key.
 
