@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,0,0,chua_kiem,Hold,Chờ P1/P2 hoàn tất flags_01.csv sau khi chốt thresholds.yaml và P3 xác nhận audit_log.csv
+sequence_01,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chờ P1/P2 hoàn tất flags_01.csv sau khi chốt thresholds.yaml và P3 xác nhận audit_log.csv
+sequence_01,cam05,,chua_kiem,0,0,chua_kiem,Hold,Chờ P1/P2 hoàn tất flags_01.csv sau khi chốt thresholds.yaml và P3 xác nhận audit_log.csv
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,chua_kiem,0,0,chua_kiem,Hold,Chờ P3/P2 hoàn tất flags_03.csv và xác nhận trên CVAT trong audit_log.csv
+sequence_03,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chờ P3/P2 hoàn tất flags_03.csv và xác nhận trên CVAT trong audit_log.csv
+sequence_03,cam05,,chua_kiem,0,0,chua_kiem,Hold,Chờ P3/P2 hoàn tất flags_03.csv và xác nhận trên CVAT trong audit_log.csv
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sửa chiều dài cuboid track 5 (f0-19; l=9.50m về [3.0; 6.0]m) và xóa box ma track 90 (f4-11; pts_above=0); chạy lại fusion_checks_l2.py xác nhận 0 cờ
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,LBL,Rework,Sửa chiều dài cuboid track 5 (f0-19; l=9.50m về [3.0; 6.0]m) và xóa box ma track 90 (f4-11; pts_above=0); chạy lại fusion_checks_l2.py xác nhận 0 cờ
