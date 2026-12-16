@@ -22,11 +22,11 @@ Nhóm đã ghi 4 lượt spot-check vào `ket-qua/audit_log.csv`: 2 lượt cho 
 - `sequence_02`: Release vì không có cờ và đã spot-check.
 - `sequence_04`: Rework cục bộ cho track 5 và track 90; cam03 và các track bình thường có thể Release sau khi hoàn tất rework.
 - `sequence_01`, `sequence_03`: Hold cho đến khi hoàn tất kiểm tra CVAT và cập nhật `checked/correct`.
-- `sequence_05`: Chưa có dữ liệu hold-out, chưa chạy và chưa được dùng sequence 01–04 thay thế.
+- `sequence_05` (hold-out): Đã khóa ngưỡng tại tag `lock-d27` (`304b477`) và chạy **đúng 1 lần** `ket-qua/flags_holdout.csv` (không sửa ngưỡng), phát hiện **3 cờ**: `calib_step` `cam01` f12–19 (`0.75 deg`), `implied_speed` `track 3` f14–15 (`95 m/s`) và `implied_speed` `track 8` f14–15 (`91 m/s`). Tạm giữ `Hold` cho đến khi xác nhận trên CVAT (còn `26/30` lượt).
 
 ## 5. Trạng thái nộp bài
 
-Các phần còn chờ dữ liệu hoặc bằng chứng: `flags_holdout.csv`, `present.pdf`, tag `lock-d27`, và xác nhận CVAT cho các cờ còn lại. Không kết luận hoàn thành trước khi có sequence 05 và chạy `python -m labkit --checkpoint submit` thành công.
+Đã hoàn tất khóa ngưỡng tại tag `lock-d27` (`304b477`) và chạy hold-out `ket-qua/flags_holdout.csv`. Các phần còn thiếu của nhóm trước khi nộp cuối: thông tin/MSSV & báo cáo cá nhân của **P3**, `ket-qua/present.pdf`, và xác nhận CVAT cho các cờ còn lại của `sequence_01`, `sequence_03`, `sequence_05` để cập nhật `qc6.csv`/`decision.md`.
 
 ## 6. Đóng góp cá nhân
 

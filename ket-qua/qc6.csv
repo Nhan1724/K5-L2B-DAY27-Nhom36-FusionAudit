@@ -11,3 +11,6 @@ sequence_03,cam05,,chua_kiem,0,0,chua_kiem,Hold,Chờ P3/P2 hoàn tất flags_03
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sửa chiều dài cuboid track 5 (f0-19; l=9.50m về [3.0; 6.0]m) và xóa box ma track 90 (f4-11; pts_above=0); chạy lại fusion_checks_l2.py xác nhận 0 cờ
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,2,0,LBL,Rework,Sửa chiều dài cuboid track 5 (f0-19; l=9.50m về [3.0; 6.0]m) và xóa box ma track 90 (f4-11; pts_above=0); chạy lại fusion_checks_l2.py xác nhận 0 cờ
+sequence_05,cam01,12,chua_kiem,0,0,chua_kiem,Hold,flags_holdout.csv (chạy 1 lần sau lock-d27) báo calib_step 0.75 deg (f12-19) cùng implied_speed track 3 (95 m/s) và track 8 (91 m/s) tại f14-15; cần mở CVAT xác nhận và ghi audit_log.csv
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Không có cờ calib/sync trên cam03 trong flags_holdout.csv nhưng sequence_05 còn implied_speed track 3 và 8 tại f14-15; cần mở CVAT xác nhận bằng mắt trước khi Release
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Không có cờ calib/sync trên cam05 trong flags_holdout.csv nhưng sequence_05 còn implied_speed track 3 và 8 tại f14-15; cần mở CVAT xác nhận bằng mắt trước khi Release

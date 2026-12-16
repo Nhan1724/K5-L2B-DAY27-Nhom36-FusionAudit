@@ -26,7 +26,8 @@
 - Nâng cấp CVAT local lên `v2.85.0`, đóng gói zip ngoài repo (`../d27-cvat/seq01.zip`, `seq02.zip`) và tạo task `D27-NHOM36-seq01` (Task 61), `D27-NHOM36-seq02` (Task 62) kèm 10 track cuboid mỗi sequence.
 - Xuất và kiểm tra 4 bảng sức khỏe track: `ket-qua/track_health_01.csv`, `ket-qua/track_health_02.csv`, `ket-qua/track_health_03.csv`, `ket-qua/track_health_04.csv`.
 - Chạy `scripts/fusion_checks_l2.py` trên `sequence_02` xuất `ket-qua/flags_02.csv` (0 cờ), thực hiện kiểm tra độ nhạy ngưỡng trên sequence sạch, tổng hợp phân bố 41 track gửi P1 chốt `ket-qua/thresholds.yaml` và đề xuất `Release` cho cả 3 camera `sequence_02` gửi P4 cho `ket-qua/qc6.csv` và `ket-qua/decision.md`.
-- Chuẩn bị sẵn lệnh tích hợp `ket-qua/flags_01..04.csv` sau khi P1 chốt ngưỡng và lệnh chạy 1 lần `ket-qua/flags_holdout.csv` trên `sequence_05` sau khi có tag `lock-d27`.
+- Rà soát chéo tích hợp T3–T5: đối chiếu `ket-qua/flags_04.csv`, `ket-qua/qc6.csv`, `ket-qua/decision.md` của P4; khôi phục `checked=yes, correct=yes` trong `ket-qua/flags_04.csv`, sửa bảng precision `1/1` và bổ sung dòng `yaw_flip`, thử siết ngưỡng `sequence_02` cùng bảng số liệu xe đỗ/xe chạy trong `ket-qua/check_report.md`.
+- Khóa ngưỡng tại tag `lock-d27` (commit `304b477`) và chạy **đúng 1 lần** `scripts/fusion_checks_l2.py` trên `sequence_05` xuất `ket-qua/flags_holdout.csv` (phát hiện 3 cờ: `calib_step` `cam01` f12–19 `0.75 deg`, `implied_speed` `track 3` f14–15 `95 m/s`, `implied_speed` `track 8` f14–15 `91 m/s`), sau đó cập nhật kết quả vào `qc6.csv`, `decision.md` và `group_report.md`.
 
 ## 4. Exit ticket (3 câu)
 
