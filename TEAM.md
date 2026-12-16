@@ -13,7 +13,7 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Nguyễn Hoàng Nhân | Chưa cung cấp | Chưa cung cấp | P1 | Điều phối/guideline; phân tích `sequence_01`, chốt ngưỡng từ cả 4 sequence, duyệt cuối |
+|   1 | Nguyễn Hoàng Nhân | 2A202603246 | anh359074@gmail.com | P1 | Điều phối/guideline; phân tích `sequence_01`, chốt ngưỡng từ cả 4 sequence, duyệt cuối |
 |   2 | Nguyễn Quốc Hưng | 2A202604038 | hungcui710@gmail.com | P2 | Phân tích `sequence_02`; chạy checker và tích hợp flags/health của 4 sequence; giữ tên tệp |
 |   3 | Chưa cung cấp (Git: damtranminhquang125-oss) | Chưa cung cấp | Chưa cung cấp | P3 | Phân tích `sequence_03`; chủ trì `audit_log.csv`, quỹ 30 lượt; đối chiếu `checked/correct` |
 |   4 | Nguyễn Thế Anh | 2A202603242 | ntheanh291@gmail.com | P4 | Phân tích `sequence_04`; chủ trì `qc6.csv`, `decision.md`; kiểm nguyên nhân và điều kiện Hold/Rework |

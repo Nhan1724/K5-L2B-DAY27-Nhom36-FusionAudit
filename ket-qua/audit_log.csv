@@ -1,0 +1,5 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_02,10,8,cam03,P2,"spot-check cờ lớn nhất trên sequence sạch","khung cuboid ôm khít thân xe; không thấy lỗi calibration hoặc đồng bộ"
+sequence_02,1,7,cam05,P2,"spot-check frame có chênh lệch moving-static lớn nhất","xe chạy và xe đỗ đều khớp; không thấy lỗi đồng bộ"
+sequence_04,8,5,cam01,P4,"kiểm cờ size_plausible","cuboid dài 9.50 m vượt khoảng [3.0; 6.0] m; cờ đúng và nguyên nhân LBL"
+sequence_04,4,90,cam01,P4,"kiểm cờ no_support","box không có điểm LiDAR trên mặt xe; xác nhận box ma, cờ đúng và nguyên nhân LBL/MDL"
